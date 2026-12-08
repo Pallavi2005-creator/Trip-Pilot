@@ -35,6 +35,7 @@ _db_conn = None
 _bg_tasks = []
 
 def _reminder_loop():
+    """Hourly background worker that dispatches upcoming trip reminders."""
     import time
     from backend.scheduler import check_and_send_reminders
     while True:
@@ -45,6 +46,7 @@ def _reminder_loop():
         time.sleep(3600)
 
 def _telegram_polling_loop():
+    """Run Telegram long-polling in a dedicated daemon thread alongside FastAPI."""
     from backend.telegram_bot import poll_telegram_forever
     poll_telegram_forever()
 

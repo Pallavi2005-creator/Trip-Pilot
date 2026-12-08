@@ -24,12 +24,14 @@ def get_current_user(authorization: str = Header(default="")) -> dict:
 
     token = authorization.removeprefix("Bearer ").strip()
     try:
+        # Delegate JWT signature and expiry verification to Supabase Auth
         resp = _supabase.auth.get_user(token)
         user = resp.user
         if user is None:
             raise HTTPException(status_code=401, detail="Invalid token")
         return {"user_id": str(user.id), "email": user.email or "", "token": token}
     except HTTPException:
+        # Preserve explicit 401 responses instead of wrapping them below
         raise
     except Exception as exc:
         raise HTTPException(

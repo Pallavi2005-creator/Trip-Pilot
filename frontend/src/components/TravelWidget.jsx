@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { MapPin, Calendar, Users, Search } from 'lucide-react';
 
+/**
+ * Quick-search widget that converts structured trip fields into a
+ * natural-language prompt for the LangGraph chat pipeline.
+ */
 export default function TravelWidget({ onSubmit, disabled }) {
   const [origin, setOrigin] = useState('');
   const [destination, setDestination] = useState('');
@@ -22,6 +26,7 @@ export default function TravelWidget({ onSubmit, disabled }) {
     if (endDate && startDate) {
       const s = new Date(startDate);
       const e = new Date(endDate);
+      // Count both start and end dates inclusively when computing trip duration
       const days = Math.ceil((e - s) / (1000 * 60 * 60 * 24)) + 1;
       if (days > 0) prompt += ` for ${days} days`;
     }

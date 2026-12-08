@@ -331,3 +331,7 @@ The system handles full natural-language travel requests:
 **Abhishek Rastogi**  
 abhishekrastogi151@gmail.com  
 [GitHub →](https://github.com/Abhishekmnnit6022)
+
+## Contributors
+
+- **Pallavi2005-creator** — [GitHub →](https://github.com/Pallavi2005-creator)
